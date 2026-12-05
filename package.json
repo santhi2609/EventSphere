@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server/index.js",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "benchmark": "node scripts/api-benchmark.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -17,6 +19,7 @@
     "html5-qrcode": "^2.3.8",
     "jsonwebtoken": "^9.0.3",
     "lucide-react": "^1.54.0",
+    "node-cron": "^4.6.0",
     "pg": "^8.23.1",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.8",

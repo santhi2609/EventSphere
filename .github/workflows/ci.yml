@@ -1,0 +1,32 @@
+name: EventSphere CI and Render CD
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+  deploy-render:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger backend deployment
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}
+        if: ${{ env.DEPLOY_HOOK != '' }}
+        run: curl --fail --silent --show-error -X POST "$DEPLOY_HOOK"
+      - name: Trigger frontend deployment
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}
+        if: ${{ env.DEPLOY_HOOK != '' }}
+        run: curl --fail --silent --show-error -X POST "$DEPLOY_HOOK"

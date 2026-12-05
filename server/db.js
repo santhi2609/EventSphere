@@ -37,5 +37,12 @@ if (process.env.DATABASE_URL) {
     });
   });
 }
+pool.query('SELECT current_database() AS database_name')
+  .then(result => {
+    console.log('Connected database:', result.rows[0].database_name);
+  })
+  .catch(error => {
+    console.error('Database check failed:', error.message);
+  });
 
 export default pool;
